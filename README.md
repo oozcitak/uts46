@@ -55,7 +55,7 @@ Converts a domain name string to Unicode.
     [RFC 5892](http://tools.ietf.org/html/rfc5892) ContextJ. Defaults to `true`.
   - `transitionalProcessing` - Determines whether to replace deviation characters
     in the domain name string. Defaults to `true`.
-- `output` - an object containing a single boolean `error` property that is set on return
+- `output` - an object containing a single boolean `errors` property that is set on return
   indicating if any errors were encountered during conversion.
 
 # Examples
