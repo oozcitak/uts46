@@ -10,6 +10,15 @@ A Javascript implementation of [Unicode IDNA Compatibility Processing (UTS 46)](
 # Version
 Current version implements the standard as of version [24](http://www.unicode.org/reports/tr46/tr46-24.html).
 
+# Known limitations
+The following validity criteria of [Section 4.1](http://www.unicode.org/reports/tr46/tr46-24.html#Validity_Criteria)
+are not implemented yet:
+
+- Criterion 5: a label must not begin with a combining mark
+  (`General_Category=Mark`).
+- Criterion 7: the `checkJoiners` option (ContextJ rules) has no effect.
+- Criterion 8: the `checkBidi` option (RFC 5893 rules) has no effect.
+
 # Documentation
 The library exports the following functions:
 
@@ -28,9 +37,9 @@ error occurs during conversion.
     a hyphen-minus in both its third and fourth characters. Defaults to `true`.
   - `checkBidi` - determines whether to abide by the rules of
     [RFC 5893](http://tools.ietf.org/html/rfc5893) for a bidirectional domain
-    name. Defaults to `true`.
+    name. Defaults to `true`. *Not implemented yet*
   - `checkJoiners` - determines whether to abide by the rules of
-    [RFC 5892](http://tools.ietf.org/html/rfc5892) ContextJ. Defaults to `true`.
+    [RFC 5892](http://tools.ietf.org/html/rfc5892) ContextJ. Defaults to `true`. *Not implemented yet*
   - `transitionalProcessing` - determines whether to replace deviation characters
     in the domain name string. Defaults to `true`.
   - `verifyDnsLength` - determines whether to apply DNS length restrictions to
@@ -50,9 +59,9 @@ Converts a domain name string to Unicode.
     a hyphen-minus in both its third and fourth characters. Defaults to `true`.
   - `checkBidi` - determines whether to abide by the rules of
     [RFC 5893](http://tools.ietf.org/html/rfc5893) for a bidirectional domain
-    name. Defaults to `true`.
+    name. Defaults to `true`. *Not implemented yet*
   - `checkJoiners` - determines whether to abide by the rules of
-    [RFC 5892](http://tools.ietf.org/html/rfc5892) ContextJ. Defaults to `true`.
+    [RFC 5892](http://tools.ietf.org/html/rfc5892) ContextJ. Defaults to `true`. *Not implemented yet*
   - `transitionalProcessing` - Determines whether to replace deviation characters
     in the domain name string. Defaults to `true`.
 - `output` - an object containing a single boolean `errors` property that is set on return
