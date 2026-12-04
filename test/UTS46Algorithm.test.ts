@@ -25,4 +25,17 @@ suite('UTS46Algorithm', () => {
     strictEqual(uts46.toASCII("xn--fa-hia.de", { transitionalProcessing: false }), "xn--fa-hia.de")
   })
 
+  test('toASCII - trailing root dot and DNS length', () => {
+    strictEqual(uts46.toASCII("example.com."), "example.com.")
+    strictEqual(uts46.toASCII("."), null)
+    strictEqual(uts46.toASCII("example..com."), null)
+    const l63 = "a".repeat(63)
+    const l61 = "a".repeat(61)
+    const name253 = `${l63}.${l63}.${l63}.${l61}`
+    strictEqual(uts46.toASCII(name253)?.length, 253)
+    strictEqual(uts46.toASCII(name253 + ".")?.length, 254)
+    strictEqual(uts46.toASCII(name253 + "a"), null)
+    strictEqual(uts46.toASCII(name253 + "a."), null)
+  })
+
 })
