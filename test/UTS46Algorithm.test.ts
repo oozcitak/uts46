@@ -25,6 +25,16 @@ suite('UTS46Algorithm', () => {
     strictEqual(uts46.toASCII("xn--fa-hia.de", { transitionalProcessing: false }), "xn--fa-hia.de")
   })
 
+  test('decoded Punycode label must be NFC', () => {
+    // xn--u-ccb decodes to "u" + U+0308 (not NFC)
+    const output = { errors: false }
+    strictEqual(uts46.toUnicode("xn--u-ccb.com", {}, output), "ü.com")
+    strictEqual(output.errors, true)
+    strictEqual(uts46.toASCII("xn--u-ccb.com"), null)
+    // NFC label is still accepted
+    strictEqual(uts46.toASCII("xn--tda.com"), "xn--tda.com")
+  })
+
   test('toASCII - trailing root dot and DNS length', () => {
     strictEqual(uts46.toASCII("example.com."), "example.com.")
     strictEqual(uts46.toASCII("."), null)

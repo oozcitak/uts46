@@ -147,7 +147,8 @@ function process(domainName: string, options: ProcessOptions,
    * 4. Convert/Validate. For each label in the domain_name string:
    */
   const validateOptions = clone(options) as ValidateOptions
-  validateOptions.checkNormalization = false
+  // labels are already NFC after step 2, but decoded xn-- labels are not
+  validateOptions.checkNormalization = true
   validateOptions.checkDot = false
   const transitionalProcessing = validateOptions.transitionalProcessing
   for (let i = 0; i < labels.length; i++) {
