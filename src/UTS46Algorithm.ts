@@ -147,7 +147,8 @@ function process(domainName: string, options: ProcessOptions,
    * 4. Convert/Validate. For each label in the domain_name string:
    */
   const validateOptions = clone(options) as ValidateOptions
-  validateOptions.checkNormalization = false
+  // labels are already NFC after step 2, but decoded xn-- labels are not
+  validateOptions.checkNormalization = true
   validateOptions.checkDot = false
   const transitionalProcessing = validateOptions.transitionalProcessing
   for (let i = 0; i < labels.length; i++) {
@@ -311,12 +312,14 @@ export function toASCII(domainName: string, { useSTD3ASCIIRules = true,
   const result = punycodeToASCII(processedName)
 
   if (verifyDnsLength) {
-    const lengthExpectRoot = result.length - (result.indexOf('.') + 1)
-    if (lengthExpectRoot < 1 || lengthExpectRoot > 253) {
+    // an optional trailing root dot is not counted in the length and the
+    // empty root label is allowed
+    const withoutRoot = result.endsWith('.') ? result.slice(0, -1) : result
+    if (withoutRoot.length < 1 || withoutRoot.length > 253) {
       output.errors = true
       return null
     }
-    for (const label of result.split('.')) {
+    for (const label of withoutRoot.split('.')) {
       if (label.length < 1 || label.length > 63) {
         output.errors = true
         return null
